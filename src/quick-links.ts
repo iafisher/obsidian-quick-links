@@ -31,6 +31,7 @@ const URL_ENCODED_SPACE = "%20";
 export function transformLink(
   link: RawLink,
   quickLinksMap: Map<string, QuickLinkMacro>,
+  parameterSeparator = "",
 ): RawLink | null {
   const linkPrefix = getLinkPrefix(link.target);
   if (linkPrefix === "") {
@@ -56,6 +57,16 @@ export function transformLink(
       : link.text;
 
   let linkTarget = quickLink.target.replace("%s", linkHrefNoPrefix);
+  if (parameterSeparator) {
+    const placeholderCount = quickLink.target.match(/%s/g)?.length ?? 0;
+    if (placeholderCount > 1) {
+      const parameters = linkHrefNoPrefix.split(parameterSeparator);
+      if (parameters.length === placeholderCount) {
+        let parameterIndex = 0;
+        linkTarget = quickLink.target.replace(/%s/g, () => parameters[parameterIndex++]);
+      }
+    }
+  }
 
   // We need to replace spaces in links or else Obsidian will refuse to open them.
   // https://github.com/iafisher/obsidian-quick-links/issues/7
