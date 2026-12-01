@@ -191,7 +191,14 @@ class LivePreviewQuickLinksPluginValue implements PluginValue {
         if (DEBUG) {
           console.debug(`Found link (${pattern.debugName})`, link);
         }
-        this.handleLink(link, pattern.isExternalLink, { from, to }, slices, quickLinksMap);
+        this.handleLink(
+          link,
+          pattern.isExternalLink,
+          { from, to },
+          slices,
+          quickLinksMap,
+          settings.parameterSeparator,
+        );
       }
     }
 
@@ -329,8 +336,9 @@ class LivePreviewQuickLinksPluginValue implements PluginValue {
     { from, to }: { from: number; to: number },
     slices: QuickLinkSlice[],
     quickLinksMap: Map<string, QuickLinkMacro>,
+    parameterSeparator: string,
   ): void {
-    const maybeLink = transformLink(link, quickLinksMap);
+    const maybeLink = transformLink(link, quickLinksMap, parameterSeparator);
 
     if (maybeLink !== null) {
       slices.push({
