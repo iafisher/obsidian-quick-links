@@ -5,11 +5,13 @@ import { DEFAULT_QUICK_LINKS, QuickLinkMacro } from "./quick-links";
 
 export interface QuickLinksSettings {
   useWikiLinkSyntax: boolean;
+  parameterSeparator: string;
   quickLinks: QuickLinkMacro[];
 }
 
 export const DEFAULT_SETTINGS: QuickLinksSettings = {
   useWikiLinkSyntax: true,
+  parameterSeparator: "",
   quickLinks: DEFAULT_QUICK_LINKS,
 };
 
@@ -34,6 +36,21 @@ export class QuickLinksSettingTab extends PluginSettingTab {
           .setValue(this.plugin.settings.useWikiLinkSyntax)
           .onChange(async (value) => {
             this.plugin.settings.useWikiLinkSyntax = value;
+            await this.plugin.saveSettings();
+          })
+      );
+
+    new Setting(this.containerEl)
+      .setName("Parameter separator")
+      .setDesc(
+        "Separate values for targets with multiple %s placeholders (e.g., a comma in [[w:foo,bar]]). The number of values must match the number of placeholders. Leave blank to disable."
+      )
+      .addText((text) =>
+        text
+          .setPlaceholder(",")
+          .setValue(this.plugin.settings.parameterSeparator)
+          .onChange(async (value) => {
+            this.plugin.settings.parameterSeparator = value;
             await this.plugin.saveSettings();
           })
       );
