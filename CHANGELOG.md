@@ -1,3 +1,9 @@
+## v0.2.8 (5 Dec 2026)
+- Quick links can have multiple parameters. (<https://github.com/iafisher/obsidian-quick-links/issues/10>)
+
+## v0.2.7 (15 Nov 2026)
+- Bug fix: Quick links now render properly in Live Preview mode in the latest Obsidian. (<https://github.com/iafisher/obsidian-quick-links/issues/9>)
+
 ## v0.2.6 (7 June 2025)
 - Bug fix: Links with spaces inside of lists are recognized in live preview mode. (<https://github.com/iafisher/obsidian-quick-links/issues/8>)
 
